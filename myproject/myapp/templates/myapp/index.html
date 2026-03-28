@@ -1,0 +1,20 @@
+{% extends 'myapp/layout.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Your Tasks</h2>
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task-item">
+                <span>{{ task }}</span>
+                <a href="{% url 'myapp:delete' forloop.counter0 %}" class="delete-btn">✕</a>
+            </li>
+        {% empty %}
+            <li class="empty-msg">No tasks yet! Click "+ Add Task" to get started.</li>
+        {% endfor %}
+    </ul>
+    {% if tasks %}
+        <p class="task-count">You have {{ tasks|length }} task(s).</p>
+    {% endif %}
+</div>
+{% endblock %}
